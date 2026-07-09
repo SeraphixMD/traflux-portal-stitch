@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+@import '@cubitec/nabu-ui/tokens.css';
+
+/* Scan the shipped packages so their utility classes are generated. */
+@source '../node_modules/@cubitec/nabu-ui/dist';
+@source '../node_modules/@cubitec/nabu-core/dist';
+
+/* Playground brand: a calm indigo, just to prove brand overrides work. */
+:root {
+	--primary: 243 75% 59%;
+	--primary-foreground: 0 0% 100%;
+	--ring: 243 75% 59%;
+}

@@ -1,0 +1,48 @@
+---
+description: Conventional commit format and allowed package scopes for this monorepo
+alwaysApply: true
+---
+
+# Git commit messages
+
+Follow [Conventional Commits](https://www.conventionalcommits.org/).
+
+## Format
+
+```text
+<type>(<scope>): <subject>
+<type>: <subject>
+<type>(<scope>)!: <subject>   # breaking change
+```
+
+- **type** — `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`
+- **scope** — optional; when used, must be a workspace package short name (see below)
+- **subject** — imperative, lowercase, no trailing period
+
+## Allowed scopes
+
+Derived from `@cubitec/*` packages under `packages/` and `apps/`:
+
+- `nabu-ui`
+- `nabu-core`
+- `playground`
+
+Repo-wide changes (CI, workspace tooling, shared config) use **no scope**:
+
+```text
+ci: add validate job
+chore: bump pnpm
+```
+
+## Examples
+
+```text
+feat(nabu-ui): add date range picker
+fix(nabu-core): guard missing permissions store
+test(playground): stub translation endpoint
+docs: update migration guide
+```
+
+## Enforcement
+
+`.githooks/commit-msg` validates every commit. Hooks activate after `pnpm install` (`prepare` sets `core.hooksPath`).

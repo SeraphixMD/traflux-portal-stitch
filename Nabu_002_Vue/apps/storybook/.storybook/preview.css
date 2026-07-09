@@ -1,0 +1,11 @@
+@import 'tailwindcss';
+@import '../../../packages/nabu-ui/src/styles/tokens.css';
+
+@source '../../../packages/nabu-ui/src';
+
+/* Demo brand tint — same idea as the playground. */
+:root {
+	--primary: 243 75% 59%;
+	--primary-foreground: 0 0% 100%;
+	--ring: 243 75% 59%;
+}

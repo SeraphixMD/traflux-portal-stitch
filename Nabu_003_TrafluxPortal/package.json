@@ -1,0 +1,40 @@
+{
+  "name": "traflux-portal",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "test:e2e": "playwright test",
+    "generate:api": "node ./openapi/patch.mjs ./openapi/swagger.json ./.openapi-input.json && openapi --input ./.openapi-input.json --output ./src/api/generated --client fetch --useUnionTypes && rm -f ./.openapi-input.json && node ./openapi/postprocess.mjs ./src/api/generated",
+    "generate:api:url": "curl -fsSL https://portal.dev.traflux.cubitec.be/swagger.json -o ./openapi/swagger.json && pnpm generate:api"
+  },
+  "dependencies": {
+    "@cubitec/nabu-core": "link:../Nabu_002_Vue/packages/nabu-core",
+    "@cubitec/nabu-ui": "link:../Nabu_002_Vue/packages/nabu-ui",
+    "@lucide/vue": "^1.18.0",
+    "@unovis/ts": "^1.6.5",
+    "@unovis/vue": "^1.6.5",
+    "@vueuse/core": "^14.3.0",
+    "@vueuse/router": "^14.3.0",
+    "pinia": "^3.0.4",
+    "vue": "^3.5.34",
+    "vue-i18n": "^11.4.2",
+    "vue-router": "^5.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@tailwindcss/vite": "^4.3.0",
+    "@types/node": "^24.0.0",
+    "@vitejs/plugin-vue": "^6.0.6",
+    "openapi-typescript-codegen": "^0.30.0",
+    "tailwindcss": "^4.3.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.0.12",
+    "vue-tsc": "^3.2.8"
+  }
+}

@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+*.tsbuildinfo
+storybook-static/
+
+# Env / local
+.env
+.env.local
+*.local
+.vite/
+
+# Test / coverage
+coverage/
+test-results/
+playwright-report/
+
+# OS
+.DS_Store

@@ -1,0 +1,34 @@
+{
+  "name": "nabu-vue",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter \"./packages/*\" build",
+    "build:watch": "pnpm -r --parallel --filter \"./packages/*\" dev",
+    "dev": "pnpm --filter @cubitec/playground dev",
+    "storybook": "pnpm --filter @cubitec/storybook dev",
+    "storybook:build": "pnpm --filter @cubitec/storybook build",
+    "typecheck": "pnpm -r --filter \"./packages/*\" typecheck",
+    "lint": "pnpm -r --filter \"./packages/*\" lint",
+    "test": "pnpm --filter @cubitec/nabu-ui build && pnpm -r --filter \"./packages/*\" test",
+    "prepare": "[ -n \"$CI\" ] || git config core.hooksPath .githooks",
+    "changeset": "changeset",
+    "auto-changeset": "node scripts/auto-changeset.mjs",
+    "version-packages": "changeset version",
+    "release": "pnpm build && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.10",
+    "conventional-commits-parser": "^6.2.1",
+    "@rolldown/binding-darwin-arm64": "1.0.3",
+    "@rolldown/binding-linux-x64-gnu": "1.0.3",
+    "@types/node": "^24.12.4",
+    "typescript": "~6.0.2",
+    "vue-tsc": "^3.2.8"
+  }
+}

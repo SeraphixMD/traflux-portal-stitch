@@ -1,0 +1,23 @@
+@import 'tailwindcss';
+@import '@cubitec/nabu-ui/tokens.css';
+
+/* Scan the shipped packages so their utility classes are generated. */
+@source '../node_modules/@cubitec/nabu-ui/dist';
+@source '../node_modules/@cubitec/nabu-core/dist';
+
+/* Traflux brand (from shared.branding): primary #506d64, lime accent #afca0b,
+   neo-sans via the Adobe Typekit kit loaded in index.html. */
+:root {
+	--primary: 161 15% 37%;
+	--primary-foreground: 0 0% 100%;
+	--accent: 68 90% 42%;
+	--accent-foreground: 161 15% 15%;
+	--ring: 161 15% 37%;
+	--font-sans-brand: 'neo-sans', 'Roboto', ui-sans-serif, system-ui, sans-serif;
+	--font-display-brand: 'neo-sans', 'Roboto', ui-sans-serif, system-ui, sans-serif;
+	--chart-1: 161 35% 42%;
+	--chart-2: 68 70% 45%;
+	--chart-3: 200 60% 50%;
+	--chart-4: 35 80% 55%;
+	--chart-5: 280 45% 55%;
+}

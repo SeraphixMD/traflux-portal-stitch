@@ -1,0 +1,10 @@
+.env
+.pnpm-store
+node_modules
+dist
+*.tsbuildinfo
+.DS_Store
+*.local
+.vite
+coverage
+storybook-static

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.openapi-input.json
+*.local
+.env
+.DS_Store

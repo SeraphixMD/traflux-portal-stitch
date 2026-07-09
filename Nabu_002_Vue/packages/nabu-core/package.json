@@ -1,0 +1,56 @@
+{
+  "name": "@cubitec/nabu-core",
+  "version": "1.0.0",
+  "description": "Nabu app SDK for Vue 3: platform API client, auth/permissions/features/translations/environment/toast stores, v-can/v-feature directives, i18n, config-driven layouts, and the createNabuApp bootstrap.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./client": {
+      "types": "./dist/client/index.d.ts",
+      "import": "./dist/client/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "vite build && vue-tsc -p tsconfig.build.json --emitDeclarationOnly",
+    "dev": "vite build --watch",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "generate:client": "node ./scripts/extract-platform-client.mjs"
+  },
+  "peerDependencies": {
+    "@cubitec/nabu-ui": "workspace:^",
+    "pinia": "^3.0.0",
+    "vue": "^3.5.0",
+    "vue-i18n": "^11.0.0",
+    "vue-router": "^5.0.0"
+  },
+  "devDependencies": {
+    "@cubitec/nabu-ui": "workspace:*",
+    "@vitejs/plugin-vue": "^6.0.6",
+    "@vue/test-utils": "^2.4.10",
+    "jsdom": "^25.0.1",
+    "pinia": "^3.0.4",
+    "typescript": "~6.0.2",
+    "vite": "^8.0.12",
+    "vitest": "^4.1.7",
+    "vue": "^3.5.34",
+    "vue-i18n": "^11.4.2",
+    "vue-router": "^5.1.0",
+    "vue-tsc": "^3.2.8"
+  },
+  "dependencies": {
+    "@lucide/vue": "^1.18.0",
+    "reka-ui": "^2.9.9"
+  }
+}

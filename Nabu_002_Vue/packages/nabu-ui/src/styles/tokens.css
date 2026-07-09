@@ -1,0 +1,170 @@
+/**
+ * @cubitec/nabu-ui — theme token contract.
+ *
+ * Import this once in a consuming app AFTER `@import 'tailwindcss'`:
+ *
+ *   @import 'tailwindcss';
+ *   @import '@cubitec/nabu-ui/tokens.css';
+ *   @source '../node_modules/@cubitec/nabu-ui/dist';
+ *   @source '../node_modules/@cubitec/nabu-core/dist';
+ *
+ * The `:root` / `.dark` blocks below are NEUTRAL defaults. Each app ships a thin brand
+ * file that overrides the brand-specific channels (`--primary`, `--ring`, fonts, …).
+ */
+
+/* Enter/exit animations used by the overlay components (sheet, dropdown, select, tooltip). */
+@import 'tw-animate-css';
+
+@theme inline {
+	--font-sans: var(--font-sans-brand, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
+	--font-display: var(--font-display-brand, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
+
+	--color-background: hsl(var(--background));
+	--color-foreground: hsl(var(--foreground));
+	--color-card: hsl(var(--card));
+	--color-card-foreground: hsl(var(--card-foreground));
+	--color-popover: hsl(var(--popover));
+	--color-popover-foreground: hsl(var(--popover-foreground));
+	--color-primary: hsl(var(--primary));
+	--color-primary-foreground: hsl(var(--primary-foreground));
+	--color-secondary: hsl(var(--secondary));
+	--color-secondary-foreground: hsl(var(--secondary-foreground));
+	--color-muted: hsl(var(--muted));
+	--color-muted-foreground: hsl(var(--muted-foreground));
+	--color-accent: hsl(var(--accent));
+	--color-accent-foreground: hsl(var(--accent-foreground));
+	--color-destructive: hsl(var(--destructive));
+	--color-destructive-foreground: hsl(var(--destructive-foreground));
+	--color-success: hsl(var(--success));
+	--color-success-foreground: hsl(var(--success-foreground));
+	--color-warning: hsl(var(--warning));
+	--color-warning-foreground: hsl(var(--warning-foreground));
+	--color-info: hsl(var(--info));
+	--color-info-foreground: hsl(var(--info-foreground));
+	--color-border: hsl(var(--border));
+	--color-input: hsl(var(--input));
+	--color-ring: hsl(var(--ring));
+	--color-sidebar: hsl(var(--sidebar));
+	--color-sidebar-foreground: hsl(var(--sidebar-foreground));
+	--color-sidebar-primary: hsl(var(--sidebar-primary));
+	--color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+	--color-sidebar-accent: hsl(var(--sidebar-accent));
+	--color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+	--color-sidebar-border: hsl(var(--sidebar-border));
+	--color-sidebar-ring: hsl(var(--sidebar-ring));
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+	--background: 0 0% 100%;
+	--foreground: 210 11% 15%;
+	--card: 0 0% 100%;
+	--card-foreground: 210 11% 15%;
+	--popover: 0 0% 100%;
+	--popover-foreground: 210 11% 15%;
+	--primary: 215 28% 22%;
+	--primary-foreground: 0 0% 100%;
+	--secondary: 210 17% 96%;
+	--secondary-foreground: 210 12% 20%;
+	--muted: 210 17% 96%;
+	--muted-foreground: 215 14% 38%;
+	--accent: 210 16% 93%;
+	--accent-foreground: 210 12% 18%;
+	--destructive: 0 72% 51%;
+	--destructive-foreground: 0 0% 100%;
+	--success: 137 45% 38%;
+	--success-foreground: 0 0% 100%;
+	--warning: 30 85% 38%;
+	--warning-foreground: 0 0% 100%;
+	--info: 212 78% 42%;
+	--info-foreground: 0 0% 100%;
+	--border: 214 16% 90%;
+	--input: 214 16% 88%;
+	--ring: 215 28% 22%;
+	--sidebar: var(--background);
+	--sidebar-foreground: var(--foreground);
+	--sidebar-primary: var(--primary);
+	--sidebar-primary-foreground: var(--primary-foreground);
+	--sidebar-accent: var(--muted);
+	--sidebar-accent-foreground: var(--foreground);
+	--sidebar-border: var(--border);
+	--sidebar-ring: var(--ring);
+	--radius: 0.625rem;
+}
+
+.dark {
+	--background: 210 14% 9%;
+	--foreground: 210 16% 96%;
+	--card: 210 13% 12%;
+	--card-foreground: 210 16% 96%;
+	--popover: 210 13% 12%;
+	--popover-foreground: 210 16% 96%;
+	--primary: 210 16% 96%;
+	--primary-foreground: 210 14% 9%;
+	--secondary: 210 12% 18%;
+	--secondary-foreground: 210 16% 96%;
+	--muted: 210 12% 18%;
+	--muted-foreground: 214 12% 65%;
+	--accent: 210 12% 20%;
+	--accent-foreground: 210 16% 96%;
+	--destructive: 0 70% 55%;
+	--destructive-foreground: 0 0% 100%;
+	--success: 137 42% 48%;
+	--success-foreground: 0 0% 100%;
+	--warning: 32 85% 55%;
+	--warning-foreground: 210 14% 9%;
+	--info: 210 80% 60%;
+	--info-foreground: 210 14% 9%;
+	--border: 210 12% 20%;
+	--input: 210 12% 22%;
+	--ring: 210 16% 96%;
+}
+
+@layer base {
+	* {
+		@apply border-border;
+	}
+
+	body {
+		@apply bg-background text-foreground antialiased;
+		font-family: var(--font-sans);
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		font-family: var(--font-display);
+		font-feature-settings: 'ss01';
+		letter-spacing: -0.01em;
+		text-wrap: balance;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	button:not(:disabled),
+	[role="button"]:not(:disabled) {
+		cursor: pointer;
+	}
+
+	.tabular-nums {
+		font-variant-numeric: tabular-nums;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.001ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.001ms !important;
+		scroll-behavior: auto !important;
+	}
+}

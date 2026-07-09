@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="nl">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Traflux Portal</title>
+		<!-- neo-sans, same Typekit kit the existing portal branding uses -->
+		<link rel="stylesheet" href="https://use.typekit.net/sxm6plq.css" />
+	</head>
+	<body>
+		<div id="app">
+			<!-- Replaced by Vue on mount — visible only while the app boots or if it fails -->
+			<div id="app-loading" style="display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:system-ui,sans-serif;color:#6b7280">
+				<div style="text-align:center">
+					<div id="app-loading-spinner" style="margin:0 auto 1rem;width:2rem;height:2rem;border:3px solid #e5e7eb;border-top-color:#9ca3af;border-radius:50%;animation:spin 0.8s linear infinite"></div>
+					<p id="app-loading-text" style="margin:0;font-size:0.875rem">Loading…</p>
+				</div>
+			</div>
+			<style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+		</div>
+		<script type="module" src="/src/main.ts"></script>
+	</body>
+</html>

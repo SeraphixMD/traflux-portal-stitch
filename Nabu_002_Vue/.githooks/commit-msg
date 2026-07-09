@@ -1,0 +1,60 @@
+#!/bin/sh
+# Enforce Conventional Commits with package scopes only (or no scope).
+set -eu
+
+msg_file="${1:?commit message file required}"
+subject=$(head -n 1 "$msg_file")
+
+# Allow Git-generated merge/revert messages.
+case "$subject" in
+  Merge\ *|Revert\ \"*\"|fixup!\ *|squash!\ *)
+    exit 0
+    ;;
+esac
+
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+
+allowed_scopes=""
+for manifest in packages/*/package.json apps/*/package.json; do
+  [ -f "$manifest" ] || continue
+  scope=$(sed -n 's/.*"name"[[:space:]]*:[[:space:]]*"@cubitec\/\([^"]*\)".*/\1/p' "$manifest" | head -n 1)
+  [ -n "$scope" ] || continue
+  allowed_scopes="$allowed_scopes $scope"
+done
+
+# type(scope)!: subject  — scope optional; when present must be a workspace package short name.
+pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9-]+\))?!?: .+'
+
+if ! printf '%s\n' "$subject" | grep -Eq "$pattern"; then
+  cat >&2 <<'EOF'
+commit-msg: invalid commit subject.
+
+Use Conventional Commits:
+  type: subject
+  type(scope): subject
+  type(scope)!: subject   (breaking change)
+
+Allowed types: feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert
+EOF
+  exit 1
+fi
+
+scope=$(printf '%s\n' "$subject" | sed -nE 's/^[a-z]+\(([a-z0-9-]+)\).*/\1/p')
+if [ -n "$scope" ]; then
+  for allowed in $allowed_scopes; do
+    if [ "$scope" = "$allowed" ]; then
+      exit 0
+    fi
+  done
+  cat >&2 <<EOF
+commit-msg: scope '${scope}' is not allowed.
+
+Allowed scopes (workspace packages):${allowed_scopes}
+Or omit the scope for repo-wide changes:
+  feat: add shared script
+EOF
+  exit 1
+fi
+
+exit 0
